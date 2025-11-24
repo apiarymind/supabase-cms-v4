@@ -1,57 +1,79 @@
-# 🚀 Getting started with Strapi
+# ApiaryMind Backend (Strapi + Supabase)
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.
+Ten backend obsługuje portal WWW (Next.js) i aplikację Android ApiaryMind.
+Korzysta z Strapi v4 oraz bazy PostgreSQL hostowanej w Supabase.
 
-### `develop`
+## Wymagania
 
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-develop)
+- Node.js >= 18 <= 20 (zalecane)
+- PostgreSQL (Supabase)
 
-```
-npm run develop
-# or
-yarn develop
-```
+## Instalacja i Uruchomienie
 
-### `start`
+1.  Zainstaluj zależności:
+    ```bash
+    npm install
+    ```
 
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-start)
+2.  Skonfiguruj zmienne środowiskowe w pliku `.env`:
 
-```
-npm run start
-# or
-yarn start
-```
+    ```env
+    HOST=0.0.0.0
+    PORT=1337
+    APP_KEYS=...
+    API_TOKEN_SALT=...
+    ADMIN_JWT_SECRET=...
+    TRANSFER_TOKEN_SALT=...
+    JWT_SECRET=...
 
-### `build`
+    # Database (Supabase)
+    DATABASE_CLIENT=postgres
+    DATABASE_HOST=db.xxx.supabase.co
+    DATABASE_PORT=5432
+    DATABASE_NAME=postgres
+    DATABASE_USERNAME=postgres
+    DATABASE_PASSWORD=twoje_haslo
+    DATABASE_SSL_REJECT_UNAUTHORIZED=false
 
-Build your admin panel. [Learn more](https://docs.strapi.io/dev-docs/cli#strapi-build)
+    # Bootstrap Admin Seed
+    SEED_ADMIN_EMAIL=admin@apiarymind.com
+    SEED_ADMIN_PASSWORD=SuperSecretPassword123!
+    ```
 
-```
-npm run build
-# or
-yarn build
-```
+3.  Uruchom w trybie deweloperskim:
+    ```bash
+    npm run develop
+    ```
 
-## ⚙️ Deployment
+## Automatyczna Konfiguracja (Bootstrap)
 
-Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
+System automatycznie konfiguruje się przy każdym uruchomieniu (`npm run develop` / `start`) dzięki skryptowi w `src/index.js`.
 
-## 📚 Learn more
+**Funkcje Bootstrapa:**
+1.  **Konto Admina:** Sprawdza i tworzy konto administratora panelu Strapi (jeśli podano `SEED_ADMIN_*`).
+2.  **Role:** Tworzy wymagane role użytkowników (BEEKEEPER, ASSOCIATION_ADMIN, SUPER_ADMIN, USER).
+3.  **Global Settings:** Inicjuje ustawienia globalne.
+4.  **Permissions:** Automatycznie nadaje uprawnienia:
+    - `POST /api/beta-candidates` -> Public
+    - `GET/PUT /api/beta-candidates` -> SUPER_ADMIN (Users Permissions)
+    - `Apiaries` & `Warehouse` -> Zalogowani użytkownicy (User, Beekeeper, etc.)
 
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://strapi.io/blog) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
+Nie jest wymagane ręczne wywoływanie żadnych endpointów instalacyjnych. Po prostu uruchom serwer.
 
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
+## API Endpoints (Kluczowe)
 
-## ✨ Community
+### Beta Candidates (`/api/beta-candidates`)
+- `POST /beta-candidates`: Publiczny. Zgłoszenie do beta testów.
+  - Body: `{ data: { fullName, email, ... } }`
+- `GET /beta-candidates`: Wymaga roli SUPER_ADMIN.
+- `PUT /beta-candidates/:id`: Wymaga roli SUPER_ADMIN.
 
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
+### Apiaries & Warehouse (`/api/apiaries`, `/api/warehouse-items`, `/api/warehouse-stocks`)
+- Dostępne dla zalogowanych użytkowników.
+- Wymagają nagłówka `Authorization: Bearer <token>`.
 
----
-
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+## Struktura Danych
+- **BetaCandidate**: Kandydaci do testów. Walidacja unikalności e-maila dla statusu NEW.
+- **Apiary**: Pasieki użytkownika.
+- **WarehouseItem**: Definicje przedmiotów.
+- **WarehouseStock**: Stany magazynowe.

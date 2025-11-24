@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "warehouse_items",
+  "info": {
+    "singularName": "warehouse-item",
+    "pluralName": "warehouse-items",
+    "displayName": "Warehouse Item",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "HIVE_PART",
+        "PRODUCT",
+        "PACKAGING",
+        "OTHER"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "stocks": {
+        "type": "relation",
+        "relation": "oneToMany",
+        "target": "api::warehouse-stock.warehouse-stock",
+        "mappedBy": "item"
+    }
+  }
+}
