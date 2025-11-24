@@ -1,0 +1,22 @@
+{
+  "kind": "singleType",
+  "collectionName": "global_settings",
+  "info": {
+    "singularName": "global-setting",
+    "pluralName": "global-settings",
+    "displayName": "Global Setting",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "portalName": {
+      "type": "string"
+    },
+    "defaultTheme": {
+      "type": "string"
+    }
+  }
+}

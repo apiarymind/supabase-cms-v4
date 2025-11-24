@@ -14,7 +14,6 @@
     "@strapi/plugin-i18n": "4.24.4",
     "@strapi/plugin-users-permissions": "^4.24.4",
     "@strapi/strapi": "4.24.4",
-    "better-sqlite3": "8.6.0",
     "pg": "^8.16.3",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
@@ -28,7 +27,7 @@
     "uuid": "87bc76d8-2220-4ee7-8755-91e94b3e4fed"
   },
   "engines": {
-    "node": ">=18.0.0 <=20.x.x",
+    "node": ">=18.0.0 <=22.x.x",
     "npm": ">=6.0.0"
   },
   "license": "MIT"

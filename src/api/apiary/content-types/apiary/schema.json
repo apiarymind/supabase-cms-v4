@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "apiaries",
+  "info": {
+    "singularName": "apiary",
+    "pluralName": "apiaries",
+    "displayName": "Apiary",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "locationName": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "float"
+    },
+    "longitude": {
+      "type": "float"
+    },
+    "owner": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "apiaries"
+    }
+  }
+}

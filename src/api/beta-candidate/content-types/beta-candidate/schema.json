@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "beta_candidates",
+  "info": {
+    "singularName": "beta-candidate",
+    "pluralName": "beta-candidates",
+    "displayName": "Beta Candidate",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fullName": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "hivesCount": {
+      "type": "integer"
+    },
+    "apiaryType": {
+      "type": "enumeration",
+      "enum": [
+        "STATIONARY",
+        "MIGRATORY",
+        "MIXED"
+      ]
+    },
+    "isAssociationMember": {
+      "type": "enumeration",
+      "enum": [
+        "YES",
+        "NO"
+      ]
+    },
+    "consent": {
+      "type": "boolean"
+    },
+    "source": {
+      "type": "string"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "NEW",
+        "CONTACTED",
+        "ACCEPTED",
+        "REJECTED"
+      ],
+      "default": "NEW"
+    }
+  }
+}
